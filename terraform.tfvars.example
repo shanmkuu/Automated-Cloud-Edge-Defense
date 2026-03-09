@@ -1,0 +1,37 @@
+##############################################################################
+# terraform.tfvars.example
+# Copy this file to 'terraform.tfvars' and fill in your values.
+# WARNING: Never commit terraform.tfvars to version control if it contains
+# sensitive data. It is listed in .gitignore by default.
+##############################################################################
+
+# General
+aws_region   = "us-east-1"
+environment  = "prod"
+web_acl_name = "automated-cloud-edge-defense"
+
+# Scope Toggle
+# Set to 'true' for CloudFront distributions (must use us-east-1)
+# Set to 'false' for ALB / API Gateway / AppSync (uses regional scope)
+is_cloudfront = false
+
+# Logging — Kinesis Firehose
+# Your Firehose stream name MUST start with 'aws-waf-logs-' (AWS requirement)
+enable_logging      = true
+firehose_stream_arn = "arn:aws:firehose:us-east-1:123456789012:deliverystream/aws-waf-logs-edge-defense"
+
+# Optional: additional IPs to explicitly block (supplement managed IP reputation lists)
+blocked_ip_addresses_v4 = [
+  # "203.0.113.0/24",   # Example: known attacker range
+]
+blocked_ip_addresses_v6 = []
+
+# Rule Mode: 'none' = Block mode (production), 'count' = Count/test mode
+# Use 'count' when onboarding new rules to audit false positives first.
+rule_override_action = "none"
+
+# Additional tags
+tags = {
+  CostCenter = "Security-Operations"
+  Team       = "DevSecOps"
+}

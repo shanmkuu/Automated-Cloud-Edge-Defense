@@ -1,0 +1,45 @@
+# Terraform state files — NEVER commit these
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plan outputs — may contain sensitive data
+*.tfplan
+*.tfplan.json
+
+# Local variable overrides — contains real secrets/ARNs
+terraform.tfvars
+
+# Terraform lock file (commit this for reproducible builds)
+# .terraform.lock.hcl  ← intentionally NOT ignored
+
+# Terraform working directory
+.terraform/
+.terraform.tfstate.lock.info
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files (local dev purposes only)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.DS_Store
+
+# CI/CD artifacts
+*.sarif
+
+# Checkov output
+.checkov/
+
+# tfsec output
+results.json
+results.sarif
